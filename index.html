@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>โรงเรียนบ้านตะบิงตีงี</title>
+<meta name="description" content="เว็บไซต์โรงเรียนบ้านตะบิงตีงี สังกัดองค์การบริหารส่วนจังหวัดปัตตานี ข่าวสาร ประกาศ ปฏิทินกิจกรรม และข้อมูลโรงเรียน">
+<meta name="theme-color" content="#5b2a86">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ตะบิงตีงี">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="โรงเรียนบ้านตะบิงตีงี">
+<meta property="og:description" content="เว็บไซต์โรงเรียนบ้านตะบิงตีงี สังกัดองค์การบริหารส่วนจังหวัดปัตตานี">
+<meta property="og:image" content="icons/icon-512.png">
+<style>
+  html,body{height:100%;margin:0;background:#fff}
+  body{font:15px/1.5 "Sarabun","Noto Sans Thai",system-ui,sans-serif;color:#2d2d2d;overflow:hidden}
+  #site{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block}
+  #splash{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#fff;text-align:center;transition:opacity .35s}
+  #splash.done{opacity:0;pointer-events:none}
+  #splash img{width:120px;height:120px;animation:pulse 1.6s ease-in-out infinite}
+  #splash b{display:block;margin-top:14px;font-size:18px;color:#3c1d5c}
+  #splash small{display:block;color:#7a6b8c;margin-top:2px}
+  #splash a{display:none;margin-top:16px;color:#5b2a86}
+  #splash.slow a{display:inline-block}
+  @keyframes pulse{50%{transform:scale(.94)}}
+  @media (prefers-reduced-motion:reduce){#splash img{animation:none}}
+  #off{position:fixed;inset:0;z-index:6;display:none;place-items:center;background:#f6f2fb;text-align:center;padding:24px}
+  #off.on{display:grid}
+  #off img{width:96px;height:96px}
+  #off h1{font-size:19px;margin:14px 0 4px;color:#3c1d5c}
+  #off p{margin:0 0 18px;color:#5a4d6b}
+  .btn{font:inherit;font-weight:600;border:0;border-radius:999px;padding:9px 20px;background:#5b2a86;color:#fff;cursor:pointer}
+  #bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:7;display:none;align-items:center;gap:10px;background:#fff;border:1px solid #e3d9f0;border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px rgb(40 10 60/.18);max-width:520px;margin:0 auto}
+  #bar.on{display:flex}
+  #bar img{width:38px;height:38px;flex:none}
+  #bar .t{flex:1;min-width:0;font-size:14px}
+  #bar .t b{display:block;color:#3c1d5c}
+  #bar .t span{color:#5a4d6b}
+  #bar .x{background:none;border:0;font-size:20px;line-height:1;color:#7a6b8c;cursor:pointer;padding:4px 6px}
+</style>
+</head>
+<body>
+<iframe id="site" title="เว็บไซต์โรงเรียนบ้านตะบิงตีงี"
+  allow="fullscreen; clipboard-write; autoplay; encrypted-media; picture-in-picture; web-share; geolocation"
+  allowfullscreen></iframe>
+
+<div id="splash" role="status">
+  <div>
+    <img src="icons/logo-256.png" alt="">
+    <b>โรงเรียนบ้านตะบิงตีงี</b>
+    <small>กำลังโหลด…</small>
+    <a id="direct" href="#" rel="noopener">เปิดเว็บไซต์โดยตรง</a>
+  </div>
+</div>
+
+<div id="off" role="alert">
+  <div>
+    <img src="icons/logo-256.png" alt="">
+    <h1>ไม่มีการเชื่อมต่ออินเทอร์เน็ต</h1>
+    <p>ตรวจสอบสัญญาณมือถือหรือ Wi-Fi แล้วลองอีกครั้ง</p>
+    <button class="btn" id="retry" type="button">ลองอีกครั้ง</button>
+  </div>
+</div>
+
+<div id="bar" role="dialog" aria-label="ติดตั้งแอปโรงเรียน">
+  <img src="icons/icon-192.png" alt="">
+  <div class="t"><b>ติดตั้งแอปโรงเรียน</b><span id="barMsg">เปิดได้จากหน้าจอมือถือ เต็มจอเหมือนแอป</span></div>
+  <button class="btn" id="install" type="button">ติดตั้ง</button>
+  <button class="x" id="barX" type="button" aria-label="ปิด">✕</button>
+</div>
+
+<noscript><p style="padding:24px">เปิดเว็บไซต์โรงเรียนได้ที่ <a href="https://script.google.com/macros/s/AKfycbxZJuANUm-BQrJ92gBARL_UpjZHP1_X6sv-oIoBHyGzeCJjnJwtOyqp8thfkMdnQ7hv/exec">ลิงก์นี้</a></p></noscript>
+
+<script>
+/* ลิงก์เว็บแอป Apps Script ของโรงเรียน (ถ้าเปลี่ยนลิงก์ แก้บรรทัดนี้บรรทัดเดียว) */
+const SITE = "https://script.google.com/macros/s/AKfycbxZJuANUm-BQrJ92gBARL_UpjZHP1_X6sv-oIoBHyGzeCJjnJwtOyqp8thfkMdnQ7hv/exec";
+
+const $ = id => document.getElementById(id);
+const frame = $("site"), splash = $("splash"), off = $("off"), bar = $("bar");
+const target = SITE + location.search + location.hash;   /* ส่งต่อลิงก์ข่าว/หน้าย่อย เช่น #news */
+$("direct").href = target;
+
+function load(){ splash.classList.remove("done","slow"); frame.src = target; }
+frame.addEventListener("load", () => { if (frame.src) splash.classList.add("done"); });
+setTimeout(() => splash.classList.add("slow"), 12000);
+
+function net(){ off.classList.toggle("on", !navigator.onLine); }
+addEventListener("offline", net);
+addEventListener("online", () => { net(); load(); });
+$("retry").onclick = () => { net(); if (navigator.onLine) load(); };
+net();
+if (navigator.onLine) load();
+
+/* ---------- ชวนติดตั้งแอป ---------- */
+const KEY = "tbg_install_dismissed";
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const dismissedRecently = () => { try { return Date.now() - Number(localStorage.getItem(KEY) || 0) < 14 * 864e5; } catch (e) { return false; } };
+$("barX").onclick = () => { bar.classList.remove("on"); try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} };
+
+let deferred = null;
+addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); deferred = e;
+  if (!standalone && !dismissedRecently()) setTimeout(() => bar.classList.add("on"), 4000);
+});
+$("install").onclick = async () => {
+  if (!deferred) { bar.classList.remove("on"); return; }
+  deferred.prompt();
+  try { await deferred.userChoice; } catch (e) {}
+  deferred = null; bar.classList.remove("on");
+};
+addEventListener("appinstalled", () => bar.classList.remove("on"));
+
+/* iPhone / iPad: ไม่มีปุ่มติดตั้งอัตโนมัติ จึงบอกวิธีเพิ่มไปยังหน้าจอหลัก */
+const ua = navigator.userAgent;
+const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+if (isIOS && !standalone && !dismissedRecently()) {
+  $("barMsg").textContent = "กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรชี้ขึ้น) แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”";
+  $("install").style.display = "none";
+  setTimeout(() => bar.classList.add("on"), 4000);
+}
+
+/* ตัวช่วยเปิดแอป */
+if ("serviceWorker" in navigator) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>
